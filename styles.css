@@ -1,0 +1,975 @@
+:root {
+  --bg: #080808;
+  --surface: #111111;
+  --surface-alt: #171717;
+  --text: #f4f1eb;
+  --muted: #b6aba4;
+  --line: rgba(255, 255, 255, 0.12);
+  --red: #d31217;
+  --red-soft: #ff4b4b;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(211, 18, 23, 0.28), transparent 28%),
+    radial-gradient(circle at 85% 20%, rgba(255, 75, 75, 0.16), transparent 20%),
+    linear-gradient(180deg, #090909 0%, #050505 100%);
+  color: var(--text);
+}
+
+body {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.page-shell {
+  width: calc(100% - 24px);
+  margin: 0 auto;
+  padding: 10px 0 20px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 14px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)),
+    linear-gradient(160deg, rgba(211, 18, 23, 0.08), transparent 42%);
+  box-shadow: var(--shadow);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -60px -60px auto;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(211, 18, 23, 0.3), transparent 70%);
+  filter: blur(10px);
+}
+
+.topbar,
+.hero-content,
+.track-layout,
+.schedule-section,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--red-soft), var(--red));
+  box-shadow: 0 0 20px rgba(211, 18, 23, 0.45);
+}
+
+.brand-text,
+.eyebrow,
+h1,
+h2,
+h3,
+.card-number,
+.stats-grid dt,
+.schedule-details strong {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.brand-text {
+  font-size: 1.75rem;
+}
+
+.topbar-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+}
+
+.topbar-links a:hover {
+  color: var(--text);
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(420px, 0.95fr);
+  gap: 28px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.88rem;
+  color: var(--red-soft);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 11ch;
+  font-size: clamp(2.8rem, 5.2vw, 5.2rem);
+  line-height: 0.9;
+}
+
+.hero-text,
+.experience-card p,
+.feature-list p,
+.schedule-card p,
+.footer p,
+.booking-intro p,
+.booking-note,
+.booking-card label,
+.booking-card input,
+.booking-card textarea,
+.booking-card select {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1rem;
+}
+
+.hero-text {
+  max-width: 58ch;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 18px 0 18px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, var(--red-soft), var(--red));
+  color: #fff8f6;
+}
+
+.button-secondary,
+.button-outline {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.text-link {
+  display: inline-flex;
+  margin-top: 18px;
+  color: var(--red-soft);
+  font-weight: 700;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 560px;
+}
+
+.stats-grid div {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.stats-grid dt {
+  font-size: 1.8rem;
+  color: var(--red-soft);
+}
+
+.stats-grid dd {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.visual-card {
+  position: relative;
+  width: min(100%, 580px);
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  transform: rotate(2deg);
+}
+
+.visual-card img {
+  height: 360px;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 22px;
+  filter: saturate(0.94) contrast(1.05);
+}
+
+.visual-badge {
+  position: absolute;
+  left: -22px;
+  bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(8, 8, 8, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.visual-badge span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--red-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+}
+
+.visual-badge strong {
+  font-size: 0.95rem;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0;
+}
+
+.strip p,
+.experience-card,
+.section-highlight,
+.schedule-details div,
+.footer,
+.booking-card,
+.booking-option {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.strip p {
+  padding: 12px 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.section {
+  padding: 54px 28px;
+}
+
+.section-dark {
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 28px;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+  line-height: 0.95;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.experience-card {
+  padding: 26px;
+}
+
+.accent-red {
+  background: linear-gradient(180deg, rgba(211, 18, 23, 0.18), rgba(255, 255, 255, 0.03));
+}
+
+.card-number {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: 1.4rem;
+  color: var(--red-soft);
+}
+
+h3 {
+  margin-bottom: 12px;
+  font-size: 2rem;
+}
+
+.section-highlight {
+  padding: 0;
+  overflow: hidden;
+}
+
+.track-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
+  gap: 0;
+  align-items: stretch;
+}
+
+.track-showcase {
+  display: grid;
+  gap: 14px;
+  min-height: 100%;
+  padding: 16px;
+  background:
+    linear-gradient(160deg, rgba(211, 18, 23, 0.8), rgba(110, 8, 8, 0.88)),
+    linear-gradient(180deg, #160909, #060606);
+}
+
+.track-showcase h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+  line-height: 0.92;
+}
+
+.track-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 280px;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+}
+
+.track-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.95) contrast(1.03);
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.feature-list div {
+  display: grid;
+  align-content: start;
+  min-height: 0;
+  padding: 22px 20px;
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.feature-list div:last-child {
+  border-bottom: 0;
+}
+
+.feature-list strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.feature-list p {
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.schedule-section {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.schedule-card {
+  padding: 18px 0;
+}
+
+.schedule-card .button {
+  margin-top: 22px;
+}
+
+.schedule-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.schedule-details div {
+  padding: 28px 20px;
+}
+
+.schedule-details span {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.schedule-details strong {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 20px;
+  padding: 30px 28px;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.floating-cta {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--red-soft), var(--red));
+  color: #fff8f6;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 18px 40px rgba(211, 18, 23, 0.35);
+}
+
+.floating-cta:hover {
+  transform: translateY(-2px);
+}
+
+.booking-page {
+  width: calc(100% - 24px);
+  margin: 0 auto;
+  padding: 24px 0 40px;
+}
+
+.booking-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.booking-intro,
+.booking-card {
+  padding: 32px 28px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+}
+
+.booking-list {
+  display: grid;
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.booking-option {
+  position: relative;
+  padding: 18px 20px 18px 58px;
+}
+
+.booking-option input {
+  position: absolute;
+  left: 22px;
+  top: 24px;
+  accent-color: var(--red-soft);
+}
+
+.booking-option strong {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.booking-option span {
+  color: var(--muted);
+}
+
+.booking-note {
+  margin-top: 16px;
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.booking-field {
+  display: grid;
+  gap: 8px;
+}
+
+.booking-field.full {
+  grid-column: 1 / -1;
+}
+
+.booking-card label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.booking-card input,
+.booking-card textarea,
+.booking-card select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 14px 16px;
+  font: inherit;
+}
+
+.booking-card textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.booking-card input:focus,
+.booking-card textarea:focus,
+.booking-card select:focus {
+  outline: 2px solid rgba(255, 75, 75, 0.4);
+  border-color: rgba(255, 75, 75, 0.5);
+}
+
+.booking-card .button {
+  margin-top: 12px;
+}
+
+@media (max-width: 980px) {
+  .topbar,
+  .hero-content,
+  .section-heading,
+  .track-layout,
+  .schedule-section,
+  .footer,
+  .booking-hero {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-content,
+  .section-heading,
+  .track-layout,
+  .schedule-section {
+    display: grid;
+  }
+
+  .topbar {
+    display: flex;
+  }
+
+  .topbar-links {
+    flex-wrap: wrap;
+  }
+
+  .hero-visual {
+    justify-content: flex-start;
+  }
+
+  .strip,
+  .experience-grid,
+  .schedule-details,
+  .booking-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .track-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .feature-list div {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 0;
+  }
+
+  .track-showcase {
+    padding: 16px;
+  }
+
+  .track-photo {
+    min-height: 260px;
+  }
+
+  .booking-intro,
+  .booking-card {
+    padding: 24px 22px;
+  }
+}
+
+@media (max-width: 680px) {
+  .page-shell {
+    width: calc(100% - 10px);
+    padding-top: 8px;
+  }
+
+  .booking-page {
+    width: calc(100% - 10px);
+    padding-top: 8px;
+  }
+
+  .hero,
+  .section,
+  .footer,
+  .booking-intro,
+  .booking-card {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero,
+  .booking-intro,
+  .booking-card,
+  .section-dark,
+  .section-highlight,
+  .footer {
+    border-radius: 24px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .topbar-links {
+    width: 100%;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+
+  h1 {
+    max-width: 100%;
+    font-size: clamp(2.7rem, 14vw, 4.1rem);
+    line-height: 0.92;
+  }
+
+  h2 {
+    font-size: clamp(1.55rem, 8vw, 2rem);
+  }
+
+  h3 {
+    font-size: 1.55rem;
+    margin-bottom: 10px;
+  }
+
+  .brand-text {
+    font-size: 1.55rem;
+  }
+
+  .eyebrow {
+    margin-bottom: 6px;
+    font-size: 0.78rem;
+  }
+
+  .hero-content {
+    gap: 18px;
+    margin-top: 14px;
+  }
+
+  .hero-text,
+  .schedule-card p,
+  .footer p,
+  .experience-card p,
+  .booking-intro p,
+  .booking-note,
+  .feature-list p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .stats-grid,
+  .strip,
+  .experience-grid,
+  .schedule-details,
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  .visual-card {
+    transform: none;
+    width: 100%;
+    padding: 8px;
+    border-radius: 22px;
+  }
+
+  .visual-card img {
+    height: 250px;
+    border-radius: 16px;
+  }
+
+  .visual-badge {
+    position: static;
+    margin-top: 10px;
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+
+  .feature-list {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-list div {
+    padding: 14px 12px;
+  }
+
+  .track-showcase {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .track-photo {
+    min-height: 210px;
+    border-radius: 18px;
+  }
+
+  .schedule-section {
+    gap: 12px;
+  }
+
+  .schedule-card {
+    padding: 4px 0;
+  }
+
+  .schedule-details {
+    gap: 12px;
+  }
+
+  .schedule-details div {
+    padding: 18px 16px;
+    border-radius: 20px;
+  }
+
+  .schedule-details strong {
+    font-size: 1.6rem;
+  }
+
+  .experience-card {
+    padding: 20px 16px;
+  }
+
+  .text-link {
+    margin-top: 14px;
+  }
+
+  .strip {
+    gap: 8px;
+  }
+
+  .strip p {
+    padding: 10px 12px;
+    border-radius: 18px;
+    font-size: 0.9rem;
+  }
+
+  .footer {
+    gap: 16px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .booking-hero {
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .booking-intro,
+  .booking-card {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .booking-list {
+    gap: 10px;
+    margin: 18px 0;
+  }
+
+  .booking-option {
+    padding: 14px 14px 14px 46px;
+    border-radius: 18px;
+  }
+
+  .booking-option input {
+    left: 16px;
+    top: 18px;
+  }
+
+  .booking-option strong {
+    font-size: 1rem;
+  }
+
+  .booking-form {
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .booking-card input,
+  .booking-card textarea,
+  .booking-card select {
+    padding: 12px 14px;
+    border-radius: 14px;
+  }
+
+  .booking-card textarea {
+    min-height: 96px;
+  }
+
+  .button,
+  .button-outline,
+  .button-secondary,
+  .button-primary {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .hero-actions,
+  .footer-actions {
+    width: 100%;
+  }
+
+  .floating-cta {
+    right: 12px;
+    left: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    min-height: 50px;
+    font-size: 1.1rem;
+    box-shadow: 0 12px 28px rgba(211, 18, 23, 0.28);
+  }
+}
+
+@media (max-width: 420px) {
+  .topbar-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .hero,
+  .section,
+  .footer,
+  .booking-intro,
+  .booking-card {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  h1 {
+    font-size: clamp(2.35rem, 13vw, 3.3rem);
+  }
+
+  .stats-grid dt {
+    font-size: 1.55rem;
+  }
+
+  .stats-grid dd {
+    font-size: 0.85rem;
+  }
+
+  .visual-card img {
+    height: 220px;
+  }
+
+  .track-photo {
+    min-height: 180px;
+  }
+
+  .schedule-details strong {
+    font-size: 1.4rem;
+  }
+
+  .floating-cta {
+    font-size: 1rem;
+  }
+}

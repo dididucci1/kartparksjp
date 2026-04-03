@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kart Park | Agendamento</title>
+    <meta
+      name="description"
+      content="Escolha uma bateria e preencha seus dados para reservar no Kart Park."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="booking-page">
+      <header class="hero">
+        <nav class="topbar">
+          <div class="brand">
+            <span class="brand-mark"></span>
+            <span class="brand-text">Kart Park</span>
+          </div>
+          <div class="topbar-links">
+            <a href="index.html">Voltar para a home</a>
+            <a href="#formulario" class="button button-outline">Preencher cadastro</a>
+          </div>
+        </nav>
+
+        <div class="booking-hero">
+          <section class="booking-intro">
+            <p class="eyebrow">Agendamento online</p>
+            <h1>Escolha sua bateria e garanta a largada.</h1>
+            <p>
+              Selecione uma das baterias disponiveis abaixo e preencha seus dados para enviar uma reserva inicial. Os horarios abaixo sao demonstrativos por enquanto.
+            </p>
+
+            <div class="booking-list">
+              <label class="booking-option">
+                <input type="radio" name="bateria" checked />
+                <strong>Bateria Sprint | 16h30</strong>
+                <span>10 minutos de classificacao + 20 minutos de corrida.</span>
+              </label>
+
+              <label class="booking-option">
+                <input type="radio" name="bateria" />
+                <strong>Bateria Desafio | 18h00</strong>
+                <span>Ideal para grupos pequenos com clima de campeonato.</span>
+              </label>
+
+              <label class="booking-option">
+                <input type="radio" name="bateria" />
+                <strong>Bateria Noturna | 20h30</strong>
+                <span>Experiencia intensa no horario mais procurado do dia.</span>
+              </label>
+            </div>
+
+            <p class="booking-note">
+              Horario de funcionamento: segunda a sabado, das 16h as 22h. Domingo, das 16h as 20h.
+            </p>
+          </section>
+
+          <section class="booking-card" id="formulario">
+            <p class="eyebrow">Formulario</p>
+            <h2>Informe os dados do responsavel.</h2>
+            <form class="booking-form">
+              <div class="booking-field full">
+                <label for="nome">Nome completo</label>
+                <input id="nome" name="nome" type="text" placeholder="Seu nome completo" required />
+              </div>
+
+              <div class="booking-field">
+                <label for="cpf">CPF</label>
+                <input id="cpf" name="cpf" type="text" placeholder="000.000.000-00" required />
+              </div>
+
+              <div class="booking-field">
+                <label for="whatsapp">WhatsApp</label>
+                <input id="whatsapp" name="whatsapp" type="tel" placeholder="(00) 00000-0000" required />
+              </div>
+
+              <div class="booking-field">
+                <label for="pessoas">Quantas pessoas estarao na bateria</label>
+                <input id="pessoas" name="pessoas" type="number" min="1" max="20" value="1" required />
+              </div>
+
+              <div class="booking-field">
+                <label for="bateria-opcao">Bateria desejada</label>
+                <select id="bateria-opcao" name="bateria-opcao">
+                  <option>Bateria Sprint | 16h30</option>
+                  <option>Bateria Desafio | 18h00</option>
+                  <option>Bateria Noturna | 20h30</option>
+                </select>
+              </div>
+
+              <div class="booking-field full">
+                <label for="observacoes">Observacoes</label>
+                <textarea id="observacoes" name="observacoes" placeholder="Se quiser, informe detalhes do grupo ou preferencia de horario."></textarea>
+              </div>
+
+              <div class="booking-field full">
+                <button type="submit" class="button button-primary">Enviar pre-reserva</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </header>
+
+      <a href="#formulario" class="floating-cta">Agendar Agora</a>
+    </div>
+  </body>
+</html>
